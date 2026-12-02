@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<!-- LITE VERSION: aset (logo, 9 foto, audio VO) tidak disematkan. Upload lewat panel Aset di dalam HTML. -->
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSB Sitti Masyithah Palu — Clean Daylight Motion Graphic</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET (ZERO EXTERNAL DEPENDENCIES FOR 100% RELIABILITY)
+       ===================================================================== */
+    :root {
+      --emerald: #059669;
+      --emerald-deep: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --orange: #f97316;
+      --orange-deep: #ea580c;
+      --sky: #0284c7;
+      --sky-bright: #38bdf8;
+      --sky-soft: #e0f2fe;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --shadow-card: 0 22px 48px -14px rgba(15, 23, 42, 0.14), 0 6px 16px -4px rgba(15, 23, 42, 0.06);
+      --logo-h: 200px;
+      --logo-y: 130px;
+      --logo-x: 0px;
+      --scene-pt: 355px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =====================================================================
+       VIEWPORT & RESPONSIVE 9:16 STAGE WRAPPER
+       ===================================================================== */
+    #viewport {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 75%);
+    }
+
+    #stage-wrap {
+      position: relative;
+      flex-shrink: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      background: #ecfdf5;
+    }
+
+    #stage {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      transform-origin: top left;
+      background: linear-gradient(155deg, #ecfdf5 0%, #e0f2fe 52%, #f8fafc 100%);
+      color: var(--ink);
+    }
+
+    /* Clean Daylight Ambient Background: Dot Grid & Floating Orbs */
+    .bg-dot-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.42;
+      pointer-events: none;
+      background-image: radial-gradient(#94a3b8 1.6px, transparent 1.6px);
+      background-size: 36px 36px;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 2;
+      will-change: transform;
+    }
+
+    .orb-emerald {
+      width: 680px;
+      height: 680px;
+      background: rgba(16, 185, 129, 0.24);
+      top: -120px;
+      left: -140px;
+    }
+
+    .orb-sky {
+      width: 620px;
+      height: 620px;
+      background: rgba(56, 189, 248, 0.22);
+      bottom: 240px;
+      right: -160px;
+    }
+
+    .orb-orange {
+      width: 520px;
+      height: 520px;
+      background: rgba(249, 115, 22, 0.16);
+      bottom: -120px;
+      left: -100px;
+    }
+
+    .hud-sc-pill {
+      position: absolute;
+      top: 52px;
+      left: 52px;
+      z-index: 35;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #f8fafc;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: ui-monospace, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+    }
+
+    .hud-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 12px #34d399;
+    }
+
+    /* Permanent Top-Center Draggable Logo Box (ALWAYS TOPMOST LAYER) */
+    .logo-anchor {
+      position: absolute;
+      top: var(--logo-y);
+      left: 50%;
+      transform: translateX(calc(-50% + var(--logo-x)));
+      z-index: 9999;
+      pointer-events: auto !important;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 32px;
+      outline: 3px dashed transparent;
+      outline-offset: 8px;
+      transition: outline-color 0.18s ease;
+    }
+
+    .logo-anchor:hover {
+      outline-color: rgba(16, 185, 129, 0.72);
+    }
+
+    .logo-anchor.dragging {
+      cursor: grabbing;
+      outline-color: #f97316;
+    }
+
+    .logo-drag-badge {
+      position: absolute;
+      bottom: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.28);
+    }
+
+    .logo-anchor:hover .logo-drag-badge,
+    .logo-anchor.dragging .logo-drag-badge {
+      opacity: 1;
+    }
+
+    body.fullscreen-mode .logo-anchor {
+      pointer-events: none;
+      cursor: default;
+      outline-color: transparent !important;
+    }
+
+    body.fullscreen-mode .logo-drag-badge {
+      display: none !important;
+    }
+
+    .logo-card {
+      border-radius: 28px;
+      padding: 14px 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 460px;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, padding 0.2s ease;
+    }
+
+    /* 3 Logo Styles */
+    .logo-card.style-dark {
+      background: #0b1120;
+      border: 3px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .logo-card.style-light {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border: 3px solid #ffffff;
+      box-shadow: 0 20px 44px -10px rgba(15, 23, 42, 0.16);
+    }
+
+    .logo-card.style-transparent {
+      background: transparent;
+      border: 3px solid transparent;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    #logo-custom-img {
+      display: none;
+      height: var(--logo-h);
+      max-width: 460px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .logo-card.has-custom #logo-custom-img { display: block; }
+    .logo-card.has-custom #logo-fallback { display: none; }
+
+    #logo-fallback {
+      height: var(--logo-h);
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      text-align: center;
+    }
+
+    .logo-garuda-svg {
+      height: calc(var(--logo-h) * 0.46);
+      width: auto;
+      display: block;
+    }
+
+    .logo-baznas-title {
+      font-size: calc(var(--logo-h) * 0.17);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: #10b981;
+    }
+
+    .logo-card.style-light .logo-baznas-title,
+    .logo-card.style-transparent .logo-baznas-title {
+      color: #047857;
+    }
+
+    .logo-rsb-sub {
+      font-size: calc(var(--logo-h) * 0.095);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      color: #e2e8f0;
+    }
+
+    .logo-card.style-light .logo-rsb-sub,
+    .logo-card.style-transparent .logo-rsb-sub {
+      color: #0f172a;
+    }
+
+    /* Bottom Subtitle & Progress HUD */
+    .hud-bottom {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 66px;
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .subtitle-box {
+      display: inline-block;
+      max-width: 100%;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      color: #f8fafc;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 16px 30px;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.32;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.26);
+      will-change: transform, opacity;
+    }
+
+    .subtitle-box .hl-g { color: #34d399; font-weight: 800; }
+    .subtitle-box .hl-o { color: #fb923c; font-weight: 800; }
+    .subtitle-box .hl-s { color: #38bdf8; font-weight: 800; }
+
+    .hud-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+
+    #hud-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald) 0%, var(--sky) 55%, var(--orange) 100%);
+    }
+
+    /* Optional 9:16 Safe Zone Overlay */
+    #safe-zone-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      display: none;
+    }
+
+    #safe-zone-overlay.visible { display: block; }
+
+    .sz-mask {
+      position: absolute;
+      background: rgba(239, 68, 68, 0.14);
+      border: 2px dashed rgba(239, 68, 68, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b91c1c;
+      font-family: ui-monospace, monospace;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       COMMON SCENE & FROSTED GLASS COMPONENTS
+       ===================================================================== */
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      padding: var(--scene-pt) 56px 245px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(5, 150, 105, 0.24);
+      color: var(--emerald-deep);
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .scene-heading {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      text-align: center;
+      color: var(--ink);
+      margin: 0 0 26px 0;
+    }
+
+    .scene-heading span { color: var(--emerald); }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 3px solid var(--glass-border);
+      border-radius: 34px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Photo Slot Frame with Ken Burns Support */
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 4px solid #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .photo-zoom-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      will-change: transform;
+    }
+
+    .photo-real-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      z-index: 3;
+    }
+
+    .photo-frame.has-photo .photo-real-img { display: block; }
+    .photo-frame.has-photo .photo-svg-placeholder { display: none; }
+    .photo-frame.has-photo .slot-chip { display: none; }
+
+    .photo-svg-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-chip {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.8);
+      color: #f8fafc;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: ui-monospace, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    /* =====================================================================
+       SCENE-SPECIFIC LAYOUTS (SC 01 - SC 10)
+       ===================================================================== */
+    /* SC 01: Kinetic Hook */
+    .sc1-stage {
+      position: relative;
+      width: 100%;
+      height: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sc1-orbit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .kinetic-title {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      font-size: 108px;
+      font-weight: 950;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #0f172a;
+      text-shadow: 0 14px 32px rgba(15, 23, 42, 0.10);
+      will-change: transform, opacity;
+    }
+
+    .kinetic-title .kt-accent {
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: #059669;
+      filter: drop-shadow(0 10px 24px rgba(5, 150, 105, 0.18));
+    }
+
+    .orbit-pill {
+      position: absolute;
+      z-index: 8;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 18px 32px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .orbit-pill.emerald { background: var(--emerald); color: #ffffff; border-color: #34d399; }
+    .orbit-pill.mint { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    .orbit-pill.sky { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+
+    /* SC 02: Gedung & Badges */
+    .sc2-badges {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .sc2-badge-card {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* SC 03: Tim Medis 3D */
+    .sc3-tags {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .float-tag {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 16px 28px;
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    /* SC 04: Ruang Pemeriksaan Perawat */
+    .sc4-caption-card {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      z-index: 6;
+      padding: 26px 30px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border: 3px solid #ffffff;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+    }
+
+    /* SC 05: 3 Poli Cards */
+    .sc5-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sc5-card {
+      height: 280px;
+    }
+
+    .photo-bottom-pill {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 2px solid #ffffff;
+      border-radius: 20px;
+      padding: 14px 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    /* SC 06: Lab & Fisioterapi Split */
+    .sc6-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .sc6-card { height: 540px; }
+
+    .emerald-banner-pill {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+      color: #ffffff;
+      padding: 22px 42px;
+      border-radius: 999px;
+      font-size: 31px;
+      font-weight: 900;
+      box-shadow: 0 18px 36px rgba(5, 150, 105, 0.32);
+      text-align: center;
+    }
+
+    /* SC 07: Jalur BPJS */
+    .sc7-card {
+      width: 100%;
+      padding: 26px 30px;
+      margin-top: 18px;
+    }
+
+    .sc7-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .faskes-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e0f2fe;
+      border: 2px solid #7dd3fc;
+      color: #0369a1;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .faskes-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%);
+      border: 2.5px solid #fdba74;
+      margin-top: 14px;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.10);
+    }
+
+    .faskes-notice-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #f97316;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 950;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid rgba(2, 132, 199, 0.14);
+      margin-top: 12px;
+    }
+
+    .check-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.34);
+    }
+
+    /* SC 08: Timeline Sequencer Mustahik */
+    .sc8-panel {
+      width: 100%;
+      padding: 36px 36px;
+    }
+
+    .sc8-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .seq-item {
+      margin-bottom: 26px;
+    }
+
+    .seq-item:last-child { margin-bottom: 0; }
+
+    .seq-bar-track {
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .seq-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+    }
+
+    /* SC 09: Radial Pulse & Info Card */
+    .sc9-radial {
+      position: relative;
+      width: 380px;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    .sc9-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 4px solid var(--emerald);
+      opacity: 0.3;
+    }
+
+    .sc9-core {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--sky) 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 46px rgba(5, 150, 105, 0.35);
+      z-index: 4;
+    }
+
+    .sc9-info-card {
+      width: 100%;
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-line {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* SC 10: Checklist Finale & CTA Button */
+    .sc10-card {
+      width: 100%;
+      padding: 34px 36px;
+    }
+
+    .sc10-prog-wrap {
+      margin-top: 22px;
+    }
+
+    .sc10-prog-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    #sc10-prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #0284c7 55%, #f97316 100%);
+    }
+
+    .cta-btn-wrap {
+      position: relative;
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    #sc10-cta-btn {
+      width: 100%;
+      padding: 30px 36px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 950;
+      letter-spacing: 0.03em;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(234, 88, 12, 0.4);
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    #sc10-ripple {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #sc10-cursor {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      right: 40px;
+      bottom: -36px;
+      z-index: 10;
+      filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.35));
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* =====================================================================
+       COMPACT DARK BOTTOM PLAYER CONTROL BAR
+       ===================================================================== */
+    #player-bar {
+      min-height: 64px;
+      background: #0b1120;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      z-index: 80;
+    }
+
+    body.fullscreen-mode #player-bar {
+      display: none;
+    }
+
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bar-scrubber-group {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .ctrl-btn:hover { background: #334155; }
+    .ctrl-btn:active { transform: scale(0.97); }
+    .ctrl-btn.primary { background: var(--emerald); border-color: #34d399; color: #ffffff; }
+    .ctrl-btn.primary:hover { background: var(--emerald-deep); }
+    .ctrl-btn.orange { background: var(--orange); border-color: #fdba74; color: #ffffff; }
+    .ctrl-btn.orange:hover { background: var(--orange-deep); }
+    .ctrl-btn.active-toggle { background: #0284c7; border-color: #7dd3fc; color: #ffffff; }
+
+    #scrubber {
+      flex: 1;
+      accent-color: #10b981;
+      cursor: pointer;
+      height: 6px;
+    }
+
+    #timecode {
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .sc-jump-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1e293b;
+      color: #cbd5e1;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sc-jump-btn:hover { background: #334155; color: #ffffff; }
+    .sc-jump-btn.active { background: var(--emerald); border-color: #34d399; color: #ffffff; }
+
+    /* Fullscreen Exit Hint */
+    #fs-hint {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      cursor: pointer;
+    }
+
+    body.fullscreen-mode #fs-hint { display: block; }
+
+    /* =====================================================================
+       SLIDE-OVER DRAWER (ASET, LOGO & SINKRONISASI VO)
+       ===================================================================== */
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    #drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #asset-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 94vw);
+      background: #0f172a;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.55);
+    }
+
+    #asset-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #0b1120;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 28px 18px;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .panel-box {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .panel-box.highlight {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(30, 41, 59, 0.95));
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--emerald);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .file-btn input { display: none; }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .upload-card {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .upload-card.highlight-perawat {
+      grid-column: span 2;
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.2), rgba(30, 41, 59, 0.95));
+    }
+
+    .thumb-box {
+      width: 100%;
+      height: 68px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      color: #94a3b8;
+      overflow: hidden;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .style-opt-btn {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .style-opt-btn.active {
+      background: var(--emerald);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+
+    /* VO Sync Calibration Rows */
+    .sync-row {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sync-row.active-scene {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .sync-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sync-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { background: #334155; }
+    .mini-btn.set-now { background: #0284c7; border-color: #7dd3fc; color: #ffffff; flex: 1; }
+  </style>
+</head>
+<body>
+  <!-- Hidden Audio Element for Master-Clock VO Sync -->
+  <audio id="vo-audio" preload="auto"></audio>
+
+  <!-- Fullscreen Exit Hint -->
+  <button id="fs-hint" type="button">Tekan ESC atau klik di sini untuk keluar Fullscreen</button>
+
+  <!-- =====================================================================
+       CENTERED 9:16 VIEWPORT & 1080x1920 MOTION STAGE
+       ===================================================================== -->
+  <main id="viewport">
+    <div id="stage-wrap">
+      <div id="stage">
+        <!-- Ambient Clean Daylight Background -->
+        <div class="bg-dot-grid"></div>
+        <div class="ambient-orb orb-emerald" id="orb-1"></div>
+        <div class="ambient-orb orb-sky" id="orb-2"></div>
+        <div class="ambient-orb orb-orange" id="orb-3"></div>
+
+        <!-- Top-Left Minimal Scene Counter -->
+        <div class="hud-sc-pill">
+          <span class="hud-dot"></span>
+          <span id="hud-sc-text">SC 01 / 10</span>
+        </div>
+
+        <!-- Permanent Large Top-Center Draggable Logo Box (Default 200px, top: 130px) -->
+        <div class="logo-anchor" id="logo-draggable" title="Geser untuk memindahkan posisi logo">
+          <div class="logo-card style-light" id="logo-card">
+            <img id="logo-custom-img" alt="Logo RSB Sitti Masyithah Palu" draggable="false" />
+            <div id="logo-fallback">
+              <!-- Crisp Gold Garuda-Inspired Emblem SVG -->
+              <svg class="logo-garuda-svg" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+                <path d="M60 12 L72 28 L98 22 L84 44 L106 54 L78 64 L84 86 L60 74 L36 86 L42 64 L14 54 L36 44 L22 22 L48 28 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M48 36 H72 V58 C72 66 60 72 60 72 C60 72 48 66 48 58 V36 Z" fill="#059669" stroke="#FFFFFF" stroke-width="2.5" />
+                <path d="M60 44 V62 M51 53 H69" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+              <div class="logo-baznas-title">BAZNAS</div>
+              <div class="logo-rsb-sub">RUMAH SEHAT BAZNAS PALU</div>
+            </div>
+          </div>
+          <div class="logo-drag-badge">✥ Geser Logo</div>
+        </div>
+
+        <!-- ==================== SC 01: HOOK (0.0s - 6.0s) ==================== -->
+        <section class="scene" id="sc-1">
+          <div class="sc1-stage">
+            <svg class="sc1-orbit-svg" viewBox="0 0 968 820" fill="none">
+              <ellipse id="sc1-orbit-1" cx="484" cy="410" rx="430" ry="235" stroke="#059669" stroke-width="4" stroke-dasharray="14 14" opacity="0.45" />
+              <ellipse id="sc1-orbit-2" cx="484" cy="410" rx="370" ry="290" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="10 16" opacity="0.4" />
+            </svg>
+
+            <div class="orbit-pill sky" id="sc1-p1" style="top: 64px; left: 26px;">✦ BPJS Kesehatan</div>
+            <div class="orbit-pill mint" id="sc1-p2" style="top: 96px; right: 22px;">✦ Lab &amp; Fisioterapi</div>
+            <div class="orbit-pill" id="sc1-p3" style="bottom: 108px; left: 24px;">✦ Poli Medis Lengkap</div>
+            <div class="orbit-pill emerald" id="sc1-p4" style="bottom: 66px; right: 26px;">✦ Gratis Mustahik</div>
+
+            <div class="kinetic-title" id="sc1-title">
+              KLINIK<br /><span class="kt-accent">LENGKAP</span><br />DI PALU?
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SC 02: GEDUNG & PERKENALAN (6.0s - 18.0s) ==================== -->
+        <section class="scene" id="sc-2">
+          <div class="eyebrow">● SALAM SEHAT WARGA PALU</div>
+          <h1 class="scene-heading" id="sc2-head">Rumah Sehat BAZNAS<br /><span>Sitti Masyithah Palu</span></h1>
+
+          <div class="photo-frame" id="frame-gedung" style="height: 540px;">
+            <span class="slot-chip">SLOT FOTO 01: Tampak Depan Gedung RSB</span>
+            <div class="photo-zoom-inner" id="zoom-gedung">
+              <img class="photo-real-img" id="img-gedung" alt="Gedung RSB Palu" />
+              <div class="photo-svg-placeholder">
+                <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="100%" stop-color="#e0f2fe" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="960" height="540" fill="url(#sky2)" />
+                  <circle cx="800" cy="110" r="52" fill="#fef08a" opacity="0.9" />
+                  <rect x="0" y="425" width="960" height="115" fill="#cbd5e1" />
+                  <rect x="140" y="210" width="680" height="225" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="6" />
+                  <polygon points="110,215 480,120 850,215" fill="#059669" />
+                  <rect x="330" y="160" width="300" height="56" rx="12" fill="#047857" />
+                  <text x="480" y="196" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">RUMAH SEHAT BAZNAS</text>
+                  <rect x="425" y="295" width="110" height="140" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="5" />
+                  <rect x="205" y="265" width="150" height="90" rx="10" fill="#e0f2fe" stroke="#94a3b8" stroke-width="4" />
+                  <rect x="605" y="265" width="150" height="90" rx="10" fill="#e0f2fe" stroke="#94a3b8" stroke-width="4" />
+                  <circle cx="95" cy="360" r="52" fill="#10b981" />
+                  <rect x="86" y="390" width="18" height="45" fill="#78350f" />
+                  <circle cx="865" cy="360" r="52" fill="#10b981" />
+                  <rect x="856" y="390" width="18" height="45" fill="#78350f" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="sc2-badges">
+            <div class="glass-card sc2-badge-card" id="sc2-b1">
+              <div style="font-size:21px; font-weight:800; color:var(--emerald);">💚 AMANAH ZAKAT</div>
+              <div style="font-size:29px; font-weight:900; color:var(--ink);">Gratis Dhuafa (Zakat)</div>
+            </div>
+            <div class="glass-card sc2-badge-card" id="sc2-b2">
+              <div style="font-size:21px; font-weight:800; color:var(--sky);">🏥 FASKES TINGKAT 1 (FKTP)</div>
+              <div style="font-size:29px; font-weight:900; color:var(--ink);">Menerima BPJS Kesehatan</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SC 03: TIM MEDIS 3D (18.0s - 22.0s) ==================== -->
+        <section class="scene" id="sc-3">
+          <div class="eyebrow">● TIM MEDIS PROFESIONAL</div>
+          <h2 class="scene-heading">Ramah, Amanah &amp; <span>Siap Melayani</span></h2>
+
+          <div class="photo-frame" id="frame-char3d" style="height: 610px; background: #ffffff;">
+            <span class="slot-chip">SLOT FOTO 02: Karakter 3D Dokter Muslim RSB</span>
+            <div class="photo-zoom-inner" id="zoom-char3d">
+              <img class="photo-real-img" id="img-char3d" style="object-fit: contain; background: #ffffff;" alt="Karakter 3D Dokter Muslim RSB" />
+              <div class="photo-svg-placeholder">
+                <svg viewBox="0 0 960 610" width="100%" height="100%">
+                  <rect width="960" height="610" fill="#f8fafc" />
+                  <circle cx="310" cy="300" r="190" fill="#ecfdf5" />
+                  <circle cx="650" cy="300" r="190" fill="#e0f2fe" />
+                  <!-- Dokter Muslimah Berhijab Seragam Putih -->
+                  <ellipse cx="310" cy="235" rx="82" ry="96" fill="#64748b" />
+                  <circle cx="310" cy="222" r="54" fill="#fde68a" />
+                  <path d="M235 335 C235 295 385 295 385 335 L402 520 H218 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="5" />
+                  <line x1="310" y1="315" x2="310" y2="520" stroke="#334155" stroke-width="4" stroke-dasharray="10 22" />
+                  <circle cx="292" cy="218" r="6" fill="#0f172a" />
+                  <circle cx="328" cy="218" r="6" fill="#0f172a" />
+                  <path d="M296 244 Q310 258 324 244" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round" />
+                  <circle cx="350" cy="380" r="14" fill="#059669" />
+                  <!-- Dokter Laki-laki Seragam Putih -->
+                  <circle cx="650" cy="215" r="58" fill="#fde68a" />
+                  <path d="M594 198 C598 145 702 145 706 198 Z" fill="#1e293b" />
+                  <path d="M570 330 C570 290 730 290 730 330 L745 520 H555 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="5" />
+                  <line x1="650" y1="310" x2="650" y2="520" stroke="#334155" stroke-width="4" stroke-dasharray="10 22" />
+                  <circle cx="632" cy="215" r="6" fill="#0f172a" />
+                  <circle cx="668" cy="215" r="6" fill="#0f172a" />
+                  <path d="M635 242 Q650 256 665 242" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round" />
+                  <circle cx="692" cy="380" r="14" fill="#059669" />
+                  <text x="480" y="575" text-anchor="middle" fill="#475569" font-size="24" font-weight="800">Seragam Putih Resmi Rumah Sehat BAZNAS</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="sc3-tags">
+            <div class="float-tag" id="sc3-t1">🩺 Dokter Umum &amp; Gigi</div>
+            <div class="float-tag" id="sc3-t2">👩‍⚕️ Perawat &amp; Bidan</div>
+            <div class="float-tag" id="sc3-t3">✨ Ramah &amp; Amanah</div>
+          </div>
+        </section>
+
+        <!-- ==================== SC 04: RUANG PEMERIKSAAN PERAWAT (22.0s - 26.0s) ==================== -->
+        <section class="scene" id="sc-4">
+          <div class="eyebrow">● FASILITAS PELAYANAN</div>
+          <h2 class="scene-heading">Ruang Pemeriksaan <span>Perawat</span></h2>
+
+          <div class="photo-frame" id="frame-perawat" style="height: 690px;">
+            <span class="slot-chip">SLOT FOTO 03: Ruang Pemeriksaan Perawat</span>
+            <div class="photo-zoom-inner" id="zoom-perawat">
+              <img class="photo-real-img" id="img-perawat" alt="Ruang Pemeriksaan Perawat" />
+              <div class="photo-svg-placeholder">
+                <svg viewBox="0 0 960 690" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="960" height="690" fill="#f1f5f9" />
+                  <rect x="60" y="70" width="260" height="220" rx="14" fill="#e0f2fe" stroke="#bae6fd" stroke-width="6" />
+                  <rect x="110" y="340" width="460" height="110" rx="22" fill="#10b981" />
+                  <rect x="110" y="320" width="140" height="46" rx="16" fill="#ffffff" />
+                  <rect x="135" y="450" width="22" height="100" fill="#475569" />
+                  <rect x="520" y="450" width="22" height="100" fill="#475569" />
+                  <rect x="640" y="250" width="230" height="290" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="6" />
+                  <rect x="675" y="290" width="160" height="105" rx="12" fill="#0f172a" />
+                  <path d="M695 345 H730 L745 315 L765 375 L780 345 H815" stroke="#34d399" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="sc4-caption-card" id="sc4-card">
+              <div style="font-size:21px; font-weight:800; color:var(--emerald); letter-spacing:0.05em;">✓ FASILITAS BERSIH &amp; NYAMAN</div>
+              <div style="font-size:36px; font-weight:900; color:var(--ink); margin-top:6px;">Ruang Pemeriksaan Perawat</div>
+              <div style="font-size:25px; font-weight:600; color:var(--ink-muted); margin-top:6px;">Siap Mendampingi Kesehatan Keluarga Anda</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SC 05: POLI UMUM, GIGI & KIA (26.0s - 32.5s) ==================== -->
+        <section class="scene" id="sc-5">
+          <div class="eyebrow">● POLI MEDIS UTAMA</div>
+          <h2 class="scene-heading" style="margin-bottom:20px;">Layanan Poli <span>Lengkap</span></h2>
+
+          <div class="sc5-stack">
+            <div class="photo-frame sc5-card" id="frame-umum">
+              <span class="slot-chip">SLOT FOTO 04: Poli Umum</span>
+              <div class="photo-zoom-inner" id="zoom-umum">
+                <img class="photo-real-img" id="img-umum" alt="Poli Umum" />
+                <div class="photo-svg-placeholder">
+                  <svg viewBox="0 0 960 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                    <rect width="960" height="280" fill="#ecfdf5" />
+                    <circle cx="800" cy="140" r="95" fill="#d1fae5" />
+                    <path d="M800 95 V185 M755 140 H845" stroke="#059669" stroke-width="20" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="photo-bottom-pill">
+                <div style="font-size:30px; font-weight:900; color:var(--emerald-deep);">🩺 Poli Umum</div>
+                <div style="font-size:20px; font-weight:600; color:var(--ink-muted);">Pemeriksaan &amp; konsultasi dokter umum</div>
+              </div>
+            </div>
+
+            <div class="photo-frame sc5-card" id="frame-gigi">
+              <span class="slot-chip">SLOT FOTO 05: Poli Gigi</span>
+              <div class="photo-zoom-inner" id="zoom-gigi">
+                <img class="photo-real-img" id="img-gigi" alt="Poli Gigi" />
+                <div class="photo-svg-placeholder">
+                  <svg viewBox="0 0 960 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                    <rect width="960" height="280" fill="#e0f2fe" />
+                    <circle cx="800" cy="140" r="95" fill="#bae6fd" />
+                    <path d="M768 100 C768 82 832 82 832 100 C832 130 822 185 812 185 C804 185 802 152 800 152 C798 152 796 185 788 185 C778 185 768 130 768 100 Z" fill="#0284c7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="photo-bottom-pill">
+                <div style="font-size:30px; font-weight:900; color:var(--sky);">🦷 Poli Gigi &amp; Mulut</div>
+                <div style="font-size:20px; font-weight:600; color:var(--ink-muted);">Perawatan &amp; pemeriksaan kesehatan gigi</div>
+              </div>
+            </div>
+
+            <div class="photo-frame sc5-card" id="frame-kia">
+              <span class="slot-chip">SLOT FOTO 06: Poli KIA</span>
+              <div class="photo-zoom-inner" id="zoom-kia">
+                <img class="photo-real-img" id="img-kia" alt="Poli KIA" />
+                <div class="photo-svg-placeholder">
+                  <svg viewBox="0 0 960 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                    <rect width="960" height="280" fill="#fff7ed" />
+                    <circle cx="800" cy="140" r="95" fill="#ffedd5" />
+                    <path d="M800 182 C755 152 745 112 770 96 C786 86 798 98 800 108 C802 98 814 86 830 96 C855 112 845 152 800 182 Z" fill="#f97316" />
+                  </svg>
+                </div>
+              </div>
+              <div class="photo-bottom-pill">
+                <div style="font-size:30px; font-weight:900; color:var(--orange-deep);">💛 Poli KIA Ibu &amp; Anak</div>
+                <div style="font-size:20px; font-weight:600; color:var(--ink-muted);">Kesehatan ibu hamil, anak &amp; pemantauan gizi</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SC 06: LAB & FISIOTERAPI (31.5s - 37.5s) ==================== -->
+        <section class="scene" id="sc-6">
+          <div class="eyebrow">● PENUNJANG MEDIS</div>
+          <h2 class="scene-heading">Laboratorium &amp; <span>Fisioterapi</span></h2>
+
+          <div class="sc6-grid">
+            <div class="photo-frame sc6-card" id="frame-lab">
+              <span class="slot-chip">SLOT 07: Lab</span>
+              <div class="photo-zoom-inner" id="zoom-lab">
+                <img class="photo-real-img" id="img-lab" alt="Laboratorium" />
+                <div class="photo-svg-placeholder">
+                  <svg viewBox="0 0 460 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                    <rect width="460" height="540" fill="#e0f2fe" />
+                    <circle cx="230" cy="230" r="120" fill="#bae6fd" />
+                    <path d="M195 145 H265 V170 H252 V245 L292 315 C298 325 290 338 278 338 H182 C170 338 162 325 168 315 L208 245 V170 H195 Z" fill="#0284c7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="photo-bottom-pill" style="right: 20px;">
+                <div style="font-size:27px; font-weight:900; color:var(--sky);">🔬 Pemeriksaan Lab</div>
+              </div>
+            </div>
+
+            <div class="photo-frame sc6-card" id="frame-fisio">
+              <span class="slot-chip">SLOT 08: Fisio</span>
+              <div class="photo-zoom-inner" id="zoom-fisio">
+                <img class="photo-real-img" id="img-fisio" alt="Fisioterapi" />
+                <div class="photo-svg-placeholder">
+                  <svg viewBox="0 0 460 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                    <rect width="460" height="540" fill="#ecfdf5" />
+                    <circle cx="230" cy="230" r="120" fill="#d1fae5" />
+                    <circle cx="230" cy="160" r="32" fill="#059669" />
+                    <path d="M170 250 L230 210 L290 250 M230 210 V315 L190 365 M230 315 L270 365" stroke="#059669" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </svg>
+                </div>
+              </div>
+              <div class="photo-bottom-pill" style="right: 20px;">
+                <div style="font-size:27px; font-weight:900; color:var(--emerald-deep);">💪 Fisioterapi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="emerald-banner-pill" id="sc6-pill">
+            💊 + Layanan Obat Gratis / BPJS
+          </div>
+        </section>
+
+        <!-- ==================== SC 07: CARA DAFTAR BPJS (37.0s - 43.0s) ==================== -->
+        <section class="scene" id="sc-7">
+          <div class="eyebrow">● PENDAFTARAN MUDAH</div>
+          <h2 class="scene-heading" style="margin-bottom:18px;">Jalur <span>BPJS Kesehatan</span></h2>
+
+          <div class="photo-frame" id="frame-tunggu" style="height: 300px;">
+            <span class="slot-chip">SLOT FOTO 09: Ruang Tunggu &amp; Pendaftaran</span>
+            <div class="photo-zoom-inner" id="zoom-tunggu">
+              <img class="photo-real-img" id="img-tunggu" alt="Ruang Tunggu RSB Palu" />
+              <div class="photo-svg-placeholder">
+                <svg viewBox="0 0 960 350" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                  <rect width="960" height="350" fill="#f8fafc" />
+                  <rect x="240" y="130" width="480" height="145" rx="18" fill="#d97706" opacity="0.85" />
+                  <rect x="280" y="55" width="400" height="54" rx="12" fill="#059669" />
+                  <text x="480" y="90" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">LOKET PENDAFTARAN RSB</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card sc7-card" id="sc7-card">
+            <div class="sc7-header-row">
+              <div style="font-size:22px; font-weight:900; color:var(--sky); letter-spacing:0.06em;">JALUR BPJS KESEHATAN</div>
+              <div class="faskes-pill">🏥 FASKES TINGKAT 1 (FKTP)</div>
+            </div>
+            <div class="check-row" id="sc7-c1">
+              <div class="check-circle">✓</div>
+              <div style="font-size:29px; font-weight:800;">1. Bawa KTP</div>
+            </div>
+            <div class="check-row" id="sc7-c2">
+              <div class="check-circle">✓</div>
+              <div style="font-size:29px; font-weight:800;">2. Bawa Kartu BPJS</div>
+            </div>
+            <div class="check-row" id="sc7-c3">
+              <div class="check-circle">✓</div>
+              <div style="font-size:29px; font-weight:800;">3. Langsung Dilayani di Loket</div>
+            </div>
+            <div class="faskes-notice" id="sc7-notice">
+              <div class="faskes-notice-icon">!</div>
+              <div>
+                <div style="font-size:22px; font-weight:900; color:#9a3412;">Catatan: Berlaku untuk Faskes Tingkat 1 (FKTP)</div>
+                <div style="font-size:20px; font-weight:600; color:#7c2d12; line-height:1.32; margin-top:3px;">
+                  Pastikan Faskes 1 Anda terdaftar di <strong>Klinik Pratama RSB Sitti Masyithah Palu</strong> (bisa pindah faskes via <strong>Mobile JKN</strong>).
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SC 08: CARA DAFTAR GRATIS MUSTAHIK (43.0s - 50.5s) ==================== -->
+        <section class="scene" id="sc-8">
+          <div class="eyebrow">● LAYANAN DARI ZAKAT</div>
+          <h2 class="scene-heading">Jalur <span>Gratis Mustahik</span></h2>
+
+          <div class="glass-card sc8-panel">
+            <div class="sc8-header">
+              <div>
+                <div style="font-size:22px; font-weight:800; color:var(--emerald); letter-spacing:0.05em;">TIMELINE SEQUENCER</div>
+                <div style="font-size:34px; font-weight:900; color:var(--ink); margin-top:4px;">3 Tahap Verifikasi Mudah</div>
+              </div>
+              <div id="sc8-counter" style="font-size:66px; font-weight:950; color:var(--emerald); line-height:1;">0%</div>
+            </div>
+
+            <div class="seq-item">
+              <div style="display:flex; justify-content:space-between; font-size:28px; font-weight:800;">
+                <span>01. KTP, KK &amp; SKTM (bila ada)</span>
+                <span style="color:var(--emerald);">BERKAS</span>
+              </div>
+              <div class="seq-bar-track">
+                <div class="seq-bar-fill" id="sc8-bar1" style="background: linear-gradient(90deg, #10b981, #059669);"></div>
+              </div>
+            </div>
+
+            <div class="seq-item">
+              <div style="display:flex; justify-content:space-between; font-size:28px; font-weight:800;">
+                <span>02. Verifikasi Tim Surveyor</span>
+                <span style="color:var(--sky);">SURVEI</span>
+              </div>
+              <div class="seq-bar-track">
+                <div class="seq-bar-fill" id="sc8-bar2" style="background: linear-gradient(90deg, #38bdf8, #0284c7);"></div>
+              </div>
+            </div>
+
+            <div class="seq-item">
+              <div style="display:flex; justify-content:space-between; font-size:28px; font-weight:800;">
+                <span>03. Kartu Peserta Gratis (1 KK / 2 Thn)</span>
+                <span style="color:var(--orange);">AKTIF</span>
+              </div>
+              <div class="seq-bar-track">
+                <div class="seq-bar-fill" id="sc8-bar3" style="background: linear-gradient(90deg, #fb923c, #f97316);"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SC 09: LOKASI & JAM OPERASIONAL (50.5s - 55.5s) ==================== -->
+        <section class="scene" id="sc-9">
+          <div class="eyebrow">● KUNJUNGI KLINIK KAMI</div>
+
+          <div class="sc9-radial">
+            <div class="sc9-ring" id="sc9-r1" style="width: 240px; height: 240px;"></div>
+            <div class="sc9-ring" id="sc9-r2" style="width: 310px; height: 310px;"></div>
+            <div class="sc9-ring" id="sc9-r3" style="width: 380px; height: 380px;"></div>
+            <div class="sc9-core" id="sc9-core">
+              <div style="font-size:46px; font-weight:950; line-height:1;">100%</div>
+              <div style="font-size:24px; font-weight:900; letter-spacing:0.08em; margin-top:6px;">AMANAH</div>
+            </div>
+          </div>
+
+          <div class="glass-card sc9-info-card" id="sc9-card">
+            <div class="info-line">
+              <span style="font-size:34px;">📍</span>
+              <span>Jl. WR. Supratman No. 13, Lere, Palu</span>
+            </div>
+            <div class="info-line" style="color: var(--emerald-deep);">
+              <span style="font-size:34px;">🕒</span>
+              <span>Senin–Sabtu | 08.00 – 20.00 WITA</span>
+            </div>
+            <div class="info-line" style="color: var(--orange-deep);">
+              <span style="font-size:34px;">📞</span>
+              <span>WA/Telp: 0812-4599-1119</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SC 10: PENUTUP & CTA (55.5s - 61.0s) ==================== -->
+        <section class="scene" id="sc-10">
+          <div class="eyebrow">● SIAP MELAYANI ANDA</div>
+          <h2 class="scene-heading">Sehat Bersama <span>RSB Palu</span></h2>
+
+          <div class="glass-card sc10-card">
+            <div class="check-row" id="sc10-c1" style="margin-top:0;">
+              <div class="check-circle">✓</div>
+              <div style="font-size:28px; font-weight:800;">Jl. WR. Supratman No. 13, Lere, Palu</div>
+            </div>
+            <div class="check-row" id="sc10-c2">
+              <div class="check-circle">✓</div>
+              <div style="font-size:28px; font-weight:800;">Senin–Sabtu | 08.00 – 20.00 WITA</div>
+            </div>
+            <div class="check-row" id="sc10-c3">
+              <div class="check-circle">✓</div>
+              <div style="font-size:28px; font-weight:800;">WA/Telp: 0812-4599-1119</div>
+            </div>
+
+            <div class="sc10-prog-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:21px; font-weight:800; color:var(--ink-muted);">
+                <span>SIAP MELAYANI KELUARGA ANDA</span>
+                <span id="sc10-prog-pct" style="color:var(--emerald-deep);">0%</span>
+              </div>
+              <div class="sc10-prog-track">
+                <div id="sc10-prog-fill"></div>
+              </div>
+            </div>
+
+            <div class="cta-btn-wrap">
+              <div id="sc10-cta-btn">
+                SIMPAN &amp; BAGIKAN
+                <div id="sc10-ripple"></div>
+              </div>
+              <!-- Animated Pointer Cursor -->
+              <svg id="sc10-cursor" viewBox="0 0 64 64" fill="none">
+                <path d="M14 8 L50 30 L33 35 L42 52 L34 56 L25 39 L14 48 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div style="text-align:center; font-size:25px; font-weight:700; color:var(--ink-muted); margin-top:24px;">
+              Ikuti akun kami untuk info layanan selanjutnya!
+            </div>
+          </div>
+        </section>
+
+        <!-- Persistent Bottom Subtitle & Progress Bar -->
+        <div class="hud-bottom">
+          <div class="subtitle-box" id="subtitle-box">
+            Warga Palu,
+          </div>
+          <div class="hud-progress-track">
+            <div id="hud-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Optional 9:16 Safe Zone Overlay -->
+        <div id="safe-zone-overlay">
+          <div class="sz-mask" style="top:0; left:0; right:0; height:180px;">SAFE ZONE ATAS (REELS / TIKTOK)</div>
+          <div class="sz-mask" style="bottom:0; left:0; right:0; height:320px;">SAFE ZONE BAWAH (CAPTION UI)</div>
+          <div class="sz-mask" style="top:180px; right:0; bottom:320px; width:140px; writing-mode:vertical-rl;">TOMBOL LIKE / SHARE</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       COMPACT DARK BOTTOM PLAYER CONTROL BAR
+       ===================================================================== -->
+  <footer id="player-bar">
+    <div class="bar-group">
+      <button id="btn-play" class="ctrl-btn primary" type="button">⏸ Pause</button>
+      <span id="timecode">00:00 / 01:06</span>
+    </div>
+
+    <div class="bar-scrubber-group">
+      <input id="scrubber" type="range" min="0" max="66.28" step="0.02" value="0" aria-label="Timeline Scrubber" />
+    </div>
+
+    <div class="bar-group" id="scene-jump-wrap" aria-label="Lompat Adegan"></div>
+
+    <div class="bar-group">
+      <button id="btn-sz" class="ctrl-btn" type="button">Safe Zone</button>
+      <button id="btn-fs" class="ctrl-btn" type="button">⛶ Fullscreen</button>
+      <button id="btn-drawer" class="ctrl-btn orange" type="button">📁 Aset, Logo &amp; VO</button>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SLIDE-OVER DRAWER: ASET, LOGO & SINKRONISASI VO
+       ===================================================================== -->
+  <div id="drawer-backdrop"></div>
+  <aside id="asset-drawer" role="dialog" aria-modal="true" aria-label="Panel Aset, Logo dan VO">
+    <div class="drawer-head">
+      <div>
+        <div style="font-size:15px; font-weight:800;">📁 Aset, Logo &amp; VO</div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:2px;">Audio VO sebagai Master Clock + Logo + 9 Slot Foto</div>
+      </div>
+      <button id="btn-close-drawer" class="ctrl-btn" type="button">✕ Tutup</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button id="tab-assets-btn" class="tab-btn active" type="button">🖼️ Aset &amp; Audio VO</button>
+      <button id="tab-sync-btn" class="tab-btn" type="button">⏱️ Sinkronisasi Waktu VO</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- TAB 1: ASET & AUDIO VO -->
+      <div id="pane-assets" class="tab-pane active">
+        <!-- Audio VO Upload -->
+        <div class="panel-box highlight">
+          <div class="panel-title">
+            <span>🎙️ Audio Voice Over (.wav / .mp3 / .m4a)</span>
+            <label class="file-btn">Upload VO<input id="input-vo" type="file" accept=".wav,.mp3,.m4a,audio/*" /></label>
+          </div>
+          <div id="vo-status" style="font-size:11.5px; color:#cbd5e1;">
+            Belum ada file VO — memakai durasi default 61.0 detik.
+          </div>
+        </div>
+
+        <!-- Logo Controls -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>🏷️ Logo RSB (Bisa Digeser Langsung)</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <input id="input-logo" type="file" accept="image/*" style="display:none;" />
+              <button id="btn-upload-logo" type="button" class="file-btn" style="border:none;">Upload Logo</button>
+              <button id="btn-remove-logo" type="button" class="mini-btn" style="display:none; color:#fca5a5; border-color:rgba(248,113,113,0.4);">Hapus</button>
+            </div>
+          </div>
+          <div id="logo-upload-status" style="font-size:11px; color:#94a3b8; margin-bottom:8px;">Menggunakan emblem bawaan (klik Upload Logo untuk ganti)</div>
+          <div class="thumb-box" id="thumb-logo" style="margin-bottom:10px; cursor:pointer;" title="Klik untuk unggah logo">Default Emblem BAZNAS (Tengah Atas)</div>
+
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#cbd5e1; font-weight:700; margin-bottom:4px;">
+            <span>Ukuran Logo</span>
+            <span id="logo-size-label" style="font-family:ui-monospace,monospace; color:#34d399;">200px</span>
+          </div>
+          <input id="input-logo-size" type="range" min="120" max="320" step="2" value="200" style="width:100%; accent-color:#10b981; margin-bottom:10px;" />
+
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#cbd5e1; font-weight:700; margin-bottom:4px;">
+            <span>Posisi Atas–Bawah (Y)</span>
+            <span id="logo-y-label" style="font-family:ui-monospace,monospace; color:#38bdf8;">130px</span>
+          </div>
+          <input id="input-logo-y" type="range" min="20" max="600" step="2" value="130" style="width:100%; accent-color:#38bdf8; margin-bottom:10px;" />
+
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#cbd5e1; font-weight:700; margin-bottom:4px;">
+            <span>Posisi Kiri–Kanan (X)</span>
+            <span id="logo-x-label" style="font-family:ui-monospace,monospace; color:#fb923c;">0px</span>
+          </div>
+          <input id="input-logo-x" type="range" min="-350" max="350" step="2" value="0" style="width:100%; accent-color:#f97316; margin-bottom:10px;" />
+
+          <button id="btn-reset-logo-pos" type="button" class="ctrl-btn" style="width:100%; justify-content:center; margin-bottom:10px;">↺ Reset Posisi Tengah (X:0, Y:130)</button>
+
+          <div class="logo-style-grid">
+            <button type="button" class="style-opt-btn" data-logo-style="dark">Kartu Gelap</button>
+            <button type="button" class="style-opt-btn active" data-logo-style="light">Kartu Putih</button>
+            <button type="button" class="style-opt-btn" data-logo-style="transparent">Transparan</button>
+          </div>
+        </div>
+
+        <!-- 9 Image Slots -->
+        <div class="upload-grid">
+          <div class="upload-card highlight-perawat">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; font-weight:800; color:#7dd3fc;">⭐ Ruang Pemeriksaan Perawat (SC 04)</span>
+              <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="perawat" /></label>
+            </div>
+            <div class="thumb-box" id="thumb-perawat">Belum diunggah (SC 04)</div>
+          </div>
+
+          <div class="upload-card">
+            <div class="thumb-box" id="thumb-gedung">Gedung Depan</div>
+            <div style="font-size:11px; font-weight:800;">Gedung Depan (SC 02)</div>
+            <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="gedung" /></label>
+          </div>
+
+          <div class="upload-card">
+            <div class="thumb-box" id="thumb-char3d">Karakter 3D</div>
+            <div style="font-size:11px; font-weight:800;">Karakter 3D Dokter (SC 03)</div>
+            <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="char3d" /></label>
+          </div>
+
+          <div class="upload-card">
+            <div class="thumb-box" id="thumb-umum">Poli Umum</div>
+            <div style="font-size:11px; font-weight:800;">Poli Umum (SC 05)</div>
+            <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="umum" /></label>
+          </div>
+
+          <div class="upload-card">
+            <div class="thumb-box" id="thumb-gigi">Poli Gigi</div>
+            <div style="font-size:11px; font-weight:800;">Poli Gigi (SC 05)</div>
+            <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="gigi" /></label>
+          </div>
+
+          <div class="upload-card">
+            <div class="thumb-box" id="thumb-kia">Poli KIA</div>
+            <div style="font-size:11px; font-weight:800;">Poli KIA (SC 05)</div>
+            <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="kia" /></label>
+          </div>
+
+          <div class="upload-card">
+            <div class="thumb-box" id="thumb-lab">Laboratorium</div>
+            <div style="font-size:11px; font-weight:800;">Laboratorium (SC 06)</div>
+            <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="lab" /></label>
+          </div>
+
+          <div class="upload-card">
+            <div class="thumb-box" id="thumb-fisio">Fisioterapi</div>
+            <div style="font-size:11px; font-weight:800;">Fisioterapi (SC 06)</div>
+            <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="fisio" /></label>
+          </div>
+
+          <div class="upload-card">
+            <div class="thumb-box" id="thumb-tunggu">Ruang Tunggu</div>
+            <div style="font-size:11px; font-weight:800;">Ruang Tunggu (SC 07)</div>
+            <label class="file-btn">Pilih Foto<input type="file" accept="image/*" data-slot="tunggu" /></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SINKRONISASI WAKTU VO -->
+      <div id="pane-sync" class="tab-pane">
+        <div class="panel-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:11px; color:#94a3b8;">Posisi Waktu Saat Ini</div>
+            <div id="sync-clock" style="font-family:ui-monospace,monospace; font-size:16px; font-weight:800; color:#34d399;">0.00s / 66.28s</div>
+          </div>
+          <button id="btn-reset-sync" class="ctrl-btn" type="button">↺ Reset Waktu</button>
+        </div>
+        <div id="sync-rows-container"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       ROCK-SOLID ANIMATION, SCALING & AUDIO-MASTER ENGINE
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_DURATION = 66.28;
+
+      // 10 Complete Scenes synced to the exact 66.28s Indonesian VO timestamps
+      const SCENES = [
+        {
+          id: 'sc-1',
+          label: 'Hook Pembuka',
+          cue: 'Warga Palu, cari klinik dengan layanan lengkap?',
+          defStart: 0.0,
+          sub: 'Warga Palu, cari klinik dengan <span class="hl-g">layanan lengkap</span>—mulai dari poli medis, lab, sampai fisioterapi?'
+        },
+        {
+          id: 'sc-2',
+          label: 'Perkenalan & Gedung',
+          cue: 'Salam sehat! Kenalkan, RSB Sitti Masyithah Palu...',
+          defStart: 7.55,
+          sub: 'Salam sehat! Kenalkan, <span class="hl-g">Rumah Sehat BAZNAS Sitti Masyithah Palu</span>. Gratis untuk dhuafa &amp; menerima <span class="hl-s">BPJS Kesehatan</span>.'
+        },
+        {
+          id: 'sc-3',
+          label: 'Tim Medis 3D',
+          cue: 'Didukung tenaga medis yang ramah...',
+          defStart: 21.00,
+          sub: 'Didukung <span class="hl-g">tenaga medis yang ramah</span> serta fasilitas bersih dan nyaman untuk keluarga Anda.'
+        },
+        {
+          id: 'sc-4',
+          label: 'Ruang Perawat',
+          cue: '...fasilitas bersih & nyaman, siap mendampingi kesehatan keluarga Anda.',
+          defStart: 23.20,
+          sub: 'Ruang <span class="hl-s">pemeriksaan perawat</span> yang bersih dan nyaman siap mendampingi kesehatan keluarga Anda.'
+        },
+        {
+          id: 'sc-5',
+          label: 'Poli Umum, Gigi & KIA',
+          cue: 'Layanan kami lengkap: ada Poli Umum, Poli Gigi, Poli KIA...',
+          defStart: 27.95,
+          sub: 'Layanan kami lengkap: ada <span class="hl-g">Poli Umum</span>, <span class="hl-s">Poli Gigi</span>, dan <span class="hl-o">Poli KIA</span> untuk ibu dan anak.'
+        },
+        {
+          id: 'sc-6',
+          label: 'Lab, Fisio & Obat',
+          cue: '...pemeriksaan Laboratorium, hingga layanan Fisioterapi dan obat.',
+          defStart: 34.45,
+          sub: 'Dilengkapi pemeriksaan <span class="hl-s">Laboratorium</span>, layanan <span class="hl-g">Fisioterapi</span>, serta penyediaan obat.'
+        },
+        {
+          id: 'sc-7',
+          label: 'Cara Daftar BPJS',
+          cue: 'Cara daftarnya mudah. Untuk peserta BPJS...',
+          defStart: 38.65,
+          sub: 'Cara daftarnya mudah. Untuk peserta <span class="hl-s">BPJS</span>, cukup bawa <span class="hl-g">KTP dan kartu BPJS</span> Anda.'
+        },
+        {
+          id: 'sc-8',
+          label: 'Daftar Gratis Mustahik',
+          cue: 'Sedangkan untuk layanan gratis mustahik...',
+          defStart: 44.65,
+          sub: 'Untuk layanan <span class="hl-g">gratis mustahik</span>, bawa <span class="hl-o">KTP, KK, dan SKTM</span> bila ada untuk verifikasi tim surveyor.'
+        },
+        {
+          id: 'sc-9',
+          label: 'Lokasi & Jam Buka',
+          cue: 'Kunjungi kami di Jl. WR. Supratman No. 13, Lere, Palu...',
+          defStart: 53.30,
+          sub: 'Kunjungi kami di <span class="hl-g">Jalan WR. Supratman No. 13, Lere, Palu</span>, <span class="hl-o">Senin–Sabtu | 08.00–20.00 WITA</span>.'
+        },
+        {
+          id: 'sc-10',
+          label: 'Penutup & CTA',
+          cue: 'Simpan dan bagikan video ini agar makin banyak yang tahu...',
+          defStart: 59.70,
+          sub: '<span class="hl-o">Simpan dan bagikan</span> video ini agar makin banyak yang tahu, dan ikuti akun kami!'
+        }
+      ];
+
+      // DOM References
+      const byId = (id) => document.getElementById(id);
+      const viewport = byId('viewport');
+      const stageWrap = byId('stage-wrap');
+      const stage = byId('stage');
+      const voAudio = byId('vo-audio');
+      const btnPlay = byId('btn-play');
+      const scrubber = byId('scrubber');
+      const timecodeEl = byId('timecode');
+      const hudScText = byId('hud-sc-text');
+      const hudProgressFill = byId('hud-progress-fill');
+      const subtitleBox = byId('subtitle-box');
+      const sceneJumpWrap = byId('scene-jump-wrap');
+      const safeZoneOverlay = byId('safe-zone-overlay');
+      const btnSz = byId('btn-sz');
+      const btnFs = byId('btn-fs');
+      const fsHint = byId('fs-hint');
+      const btnDrawer = byId('btn-drawer');
+      const btnCloseDrawer = byId('btn-close-drawer');
+      const drawerBackdrop = byId('drawer-backdrop');
+      const assetDrawer = byId('asset-drawer');
+      const tabAssetsBtn = byId('tab-assets-btn');
+      const tabSyncBtn = byId('tab-sync-btn');
+      const paneAssets = byId('pane-assets');
+      const paneSync = byId('pane-sync');
+      const inputVo = byId('input-vo');
+      const voStatus = byId('vo-status');
+      const inputLogo = byId('input-logo');
+      const btnUploadLogo = byId('btn-upload-logo');
+      const btnRemoveLogo = byId('btn-remove-logo');
+      const logoUploadStatus = byId('logo-upload-status');
+      const logoDraggable = byId('logo-draggable');
+      const logoCard = byId('logo-card');
+      const logoCustomImg = byId('logo-custom-img');
+      const thumbLogo = byId('thumb-logo');
+      const inputLogoSize = byId('input-logo-size');
+      const logoSizeLabel = byId('logo-size-label');
+      const inputLogoY = byId('input-logo-y');
+      const logoYLabel = byId('logo-y-label');
+      const inputLogoX = byId('input-logo-x');
+      const logoXLabel = byId('logo-x-label');
+      const btnResetLogoPos = byId('btn-reset-logo-pos');
+      const syncClock = byId('sync-clock');
+      const syncRowsContainer = byId('sync-rows-container');
+      const btnResetSync = byId('btn-reset-sync');
+
+      const sceneEls = SCENES.map((s) => byId(s.id));
+
+      // State
+      let totalDuration = DEFAULT_DURATION;
+      let sceneStarts = SCENES.map((s) => s.defStart);
+      let curT = 0;
+      let playing = true;
+      let lastTs = null;
+      let hasVoAudio = false;
+      let lastRenderedScene = -1;
+      let stageScale = 0.35;
+      let logoX = 0;
+      let logoY = 130;
+
+      // Easing Helpers
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const prog = (t, start, dur) => clamp01((t - start) / Math.max(0.001, dur));
+      const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+      const easeOutBack = (x) => {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        const p = clamp01(x);
+        return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+      };
+
+      function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return mm + ':' + ss;
+      }
+
+      /* ===================================================================
+         ROCK-SOLID 9:16 STAGE SCALING (NEVER 0 OR NaN)
+         =================================================================== */
+      function fitStage() {
+        try {
+          const rect = viewport.getBoundingClientRect();
+          const vw = rect.width || window.innerWidth || 600;
+          const vh = rect.height || (window.innerHeight - 64) || 700;
+          let scale = Math.min((vw - 24) / 1080, (vh - 24) / 1920);
+          if (!Number.isFinite(scale) || scale <= 0.05) {
+            scale = 0.35;
+          }
+          stageScale = scale;
+          stageWrap.style.width = Math.round(1080 * scale) + 'px';
+          stageWrap.style.height = Math.round(1920 * scale) + 'px';
+          stage.style.transform = 'scale(' + scale.toFixed(5) + ')';
+        } catch (err) {
+          stageScale = 0.35;
+          stageWrap.style.width = '378px';
+          stageWrap.style.height = '672px';
+          stage.style.transform = 'scale(0.35)';
+        }
+      }
+
+      window.addEventListener('resize', fitStage);
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(fitStage);
+        ro.observe(viewport);
+      }
+
+      /* ===================================================================
+         BUILD QUICK SCENE JUMP BUTTONS (01..10) & SYNC CALIBRATION UI
+         =================================================================== */
+      const jumpBtns = [];
+      SCENES.forEach((sc, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sc-jump-btn' + (idx === 0 ? ' active' : '');
+        b.textContent = String(idx + 1).padStart(2, '0');
+        b.title = 'SC ' + String(idx + 1).padStart(2, '0') + ': ' + sc.label;
+        b.addEventListener('click', () => seekTo(sceneStarts[idx] + 0.02));
+        sceneJumpWrap.appendChild(b);
+        jumpBtns.push(b);
+      });
+
+      function rebuildSyncUI() {
+        syncRowsContainer.innerHTML = '';
+        SCENES.forEach((sc, idx) => {
+          const row = document.createElement('div');
+          row.className = 'sync-row' + (idx === lastRenderedScene ? ' active-scene' : '');
+          row.id = 'sync-row-' + idx;
+
+          const top = document.createElement('div');
+          top.className = 'sync-row-top';
+          top.innerHTML =
+            '<span>SC ' + String(idx + 1).padStart(2, '0') + ' · ' + sc.label + '</span>' +
+            '<span style="font-family:ui-monospace,monospace; color:#34d399;">' + sceneStarts[idx].toFixed(2) + 's</span>';
+
+          const cueEl = document.createElement('div');
+          cueEl.style.cssText = 'font-size:11px; color:#94a3b8; line-height:1.3;';
+          cueEl.textContent = '“' + sc.cue + '”';
+
+          const actions = document.createElement('div');
+          actions.className = 'sync-row-actions';
+
+          if (idx === 0) {
+            const fixedTag = document.createElement('span');
+            fixedTag.style.cssText = 'font-size:11px; color:#94a3b8;';
+            fixedTag.textContent = 'Mulai tetap di 0.00s';
+            actions.appendChild(fixedTag);
+          } else {
+            const btnMinus = document.createElement('button');
+            btnMinus.type = 'button';
+            btnMinus.className = 'mini-btn';
+            btnMinus.textContent = '-0.5s';
+            btnMinus.addEventListener('click', () => nudgeSceneStart(idx, -0.5));
+
+            const btnPlus = document.createElement('button');
+            btnPlus.type = 'button';
+            btnPlus.className = 'mini-btn';
+            btnPlus.textContent = '+0.5s';
+            btnPlus.addEventListener('click', () => nudgeSceneStart(idx, 0.5));
+
+            const btnSet = document.createElement('button');
+            btnSet.type = 'button';
+            btnSet.className = 'mini-btn set-now';
+            btnSet.textContent = '📍 Set ke Detik Ini';
+            btnSet.addEventListener('click', () => setSceneStart(idx, curT));
+
+            actions.appendChild(btnMinus);
+            actions.appendChild(btnPlus);
+            actions.appendChild(btnSet);
+          }
+
+          row.appendChild(top);
+          row.appendChild(cueEl);
+          row.appendChild(actions);
+          syncRowsContainer.appendChild(row);
+        });
+      }
+
+      function sanitizeStarts() {
+        sceneStarts[0] = 0;
+        for (let i = 1; i < sceneStarts.length; i++) {
+          const minVal = sceneStarts[i - 1] + 0.5;
+          const maxVal = totalDuration - (sceneStarts.length - i) * 0.5;
+          sceneStarts[i] = Number(Math.max(minVal, Math.min(maxVal, sceneStarts[i])).toFixed(2));
+        }
+      }
+
+      function nudgeSceneStart(idx, delta) {
+        sceneStarts[idx] = Number((sceneStarts[idx] + delta).toFixed(2));
+        sanitizeStarts();
+        rebuildSyncUI();
+        renderAt(curT);
+      }
+
+      function setSceneStart(idx, tVal) {
+        sceneStarts[idx] = Number(tVal.toFixed(2));
+        sanitizeStarts();
+        rebuildSyncUI();
+        renderAt(curT);
+      }
+
+      function scaleDefaultStarts(dur) {
+        const ratio = dur / DEFAULT_DURATION;
+        sceneStarts = SCENES.map((s, idx) => (idx === 0 ? 0 : Number((s.defStart * ratio).toFixed(2))));
+        sanitizeStarts();
+        rebuildSyncUI();
+      }
+
+      btnResetSync.addEventListener('click', () => {
+        scaleDefaultStarts(totalDuration);
+        renderAt(curT);
+      });
+
+      /* ===================================================================
+         DYNAMIC 1-2 LINE PHRASE-BY-PHRASE SUBTITLES (LOCKED TO VO CADENCE)
+         =================================================================== */
+      const SUBTITLE_CUES = [
+        { t: 0.00, text: 'Warga Palu,' },
+        { t: 1.55, text: 'cari klinik dengan <span class="hl-g">layanan lengkap</span>,' },
+        { t: 3.70, text: 'mulai dari <span class="hl-g">poli medis</span>,' },
+        { t: 5.50, text: '<span class="hl-s">lab</span>, sampai <span class="hl-o">fisioterapi</span>?' },
+        { t: 7.55, text: 'Salam sehat!' },
+        { t: 8.85, text: 'Kenalkan, <span class="hl-g">Rumah Sehat BAZNAS</span><br/>Sitti Masyithah Palu.' },
+        { t: 12.75, text: 'Kami melayani kesehatan <span class="hl-g">gratis</span>' },
+        { t: 14.65, text: 'bagi <span class="hl-g">masyarakat dhuafa</span><br/>dari amanah zakat.' },
+        { t: 17.45, text: 'Dan kini juga menerima<br/>pasien <span class="hl-s">BPJS Kesehatan</span>.' },
+        { t: 21.00, text: 'Didukung <span class="hl-g">tenaga medis yang ramah</span>,' },
+        { t: 23.20, text: 'serta <span class="hl-s">fasilitas bersih dan nyaman</span>,' },
+        { t: 25.25, text: 'kami siap mendampingi<br/><span class="hl-g">kesehatan keluarga Anda</span>.' },
+        { t: 27.95, text: 'Layanan kami <span class="hl-g">lengkap</span>:' },
+        { t: 29.95, text: 'ada <span class="hl-g">Poli Umum</span>, <span class="hl-s">Poli Gigi</span>,' },
+        { t: 32.25, text: '<span class="hl-o">Poli KIA</span> untuk ibu dan anak,' },
+        { t: 34.45, text: 'pemeriksaan <span class="hl-s">laboratorium</span>,' },
+        { t: 36.02, text: 'hingga layanan <span class="hl-g">fisioterapi dan obat</span>.' },
+        { t: 38.65, text: 'Cara daftarnya <span class="hl-g">mudah</span>.' },
+        { t: 40.15, text: 'Untuk peserta <span class="hl-s">BPJS</span>,' },
+        { t: 41.80, text: 'cukup bawa <span class="hl-g">KTP</span> dan <span class="hl-s">kartu BPJS</span> Anda.' },
+        { t: 44.65, text: 'Sedangkan untuk layanan <span class="hl-g">gratis mustahik</span>,' },
+        { t: 46.95, text: 'bawa <span class="hl-o">KTP, KK, dan SKTM</span> bila ada' },
+        { t: 50.46, text: 'untuk proses verifikasi<br/><span class="hl-s">tim surveyor kami</span>.' },
+        { t: 53.30, text: 'Kunjungi kami di<br/><span class="hl-g">Jalan WR. Supratman Nomor 13</span>,' },
+        { t: 56.70, text: '<span class="hl-g">Lere, Palu</span>.' },
+        { t: 58.25, text: '<span class="hl-o">Senin sampai Sabtu</span>.' },
+        { t: 59.70, text: '<span class="hl-o">Simpan dan bagikan</span> video ini' },
+        { t: 61.56, text: 'agar <span class="hl-g">makin banyak yang tahu</span>,' },
+        { t: 63.06, text: 'dan ikuti akun kami untuk<br/><span class="hl-g">info layanan selanjutnya</span>.' }
+      ];
+
+      let lastRenderedCue = -1;
+
+      function getActiveCueIndex(t) {
+        const ratio = totalDuration / DEFAULT_DURATION;
+        for (let i = SUBTITLE_CUES.length - 1; i >= 0; i--) {
+          if (t >= SUBTITLE_CUES[i].t * ratio) return i;
+        }
+        return 0;
+      }
+
+      /* ===================================================================
+         MASTER SCENE RENDERER (10 SCENES WITH SMOOTH STAGGERED ANIMATIONS)
+         =================================================================== */
+      function getActiveSceneIndex(t) {
+        for (let i = SCENES.length - 1; i >= 0; i--) {
+          if (t >= sceneStarts[i]) return i;
+        }
+        return 0;
+      }
+
+      function renderAt(t) {
+        const safeT = Math.max(0, Math.min(totalDuration, Number.isFinite(t) ? t : 0));
+        const idx = getActiveSceneIndex(safeT);
+        const cueIdx = getActiveCueIndex(safeT);
+        const startT = sceneStarts[idx];
+        const endT = idx < SCENES.length - 1 ? sceneStarts[idx + 1] : totalDuration;
+        const dur = Math.max(0.5, endT - startT);
+        const lp = clamp01((safeT - startT) / dur);
+
+        // Ambient Orbs gentle drift
+        const o1 = byId('orb-1');
+        const o2 = byId('orb-2');
+        const o3 = byId('orb-3');
+        if (o1) o1.style.transform = 'translate(' + (Math.sin(safeT * 0.45) * 42).toFixed(1) + 'px,' + (Math.cos(safeT * 0.35) * 34).toFixed(1) + 'px)';
+        if (o2) o2.style.transform = 'translate(' + (Math.cos(safeT * 0.4) * -46).toFixed(1) + 'px,' + (Math.sin(safeT * 0.5) * 38).toFixed(1) + 'px)';
+        if (o3) o3.style.transform = 'translate(' + (Math.sin(safeT * 0.6) * 30).toFixed(1) + 'px,' + (Math.cos(safeT * 0.5) * -36).toFixed(1) + 'px)';
+
+        // Scene visibility & smooth transition
+        sceneEls.forEach((el, i) => {
+          if (!el) return;
+          if (i === idx) {
+            const fadeIn = easeOutCubic(prog(lp, 0, 0.08));
+            const fadeOut = idx === SCENES.length - 1 ? 1 : 1 - prog(lp, 0.94, 0.06);
+            el.style.opacity = (fadeIn * fadeOut).toFixed(3);
+            el.style.transform = 'translateY(' + ((1 - fadeIn) * 26).toFixed(1) + 'px)';
+          } else {
+            el.style.opacity = '0';
+          }
+        });
+
+        // Update HUD on scene change
+        if (idx !== lastRenderedScene) {
+          lastRenderedScene = idx;
+          hudScText.textContent = 'SC ' + String(idx + 1).padStart(2, '0') + ' / 10';
+          jumpBtns.forEach((b, bi) => b.classList.toggle('active', bi === idx));
+          document.querySelectorAll('.sync-row').forEach((r, ri) => r.classList.toggle('active-scene', ri === idx));
+        }
+
+        // Dynamic 1-2 line phrase subtitle with gentle pop-in
+        if (cueIdx !== lastRenderedCue) {
+          lastRenderedCue = cueIdx;
+          subtitleBox.innerHTML = SUBTITLE_CUES[cueIdx].text;
+        }
+        const cueStart = SUBTITLE_CUES[cueIdx].t * (totalDuration / DEFAULT_DURATION);
+        const cuePop = easeOutCubic(prog(safeT, cueStart, 0.14));
+        subtitleBox.style.opacity = (0.35 + 0.65 * cuePop).toFixed(3);
+        subtitleBox.style.transform = 'translateY(' + ((1 - cuePop) * 10).toFixed(1) + 'px)';
+
+        hudProgressFill.style.width = ((safeT / totalDuration) * 100).toFixed(2) + '%';
+        scrubber.value = safeT.toFixed(2);
+        timecodeEl.textContent = fmtTime(safeT) + ' / ' + fmtTime(totalDuration);
+        if (syncClock) syncClock.textContent = safeT.toFixed(2) + 's / ' + totalDuration.toFixed(2) + 's';
+
+        // Per-Scene Keyframe Animations (Locked to exact VO intonation cues)
+        if (idx === 0) {
+          // SC 01: Kinetic Hook (0.00s - 7.05s)
+          // "Warga Palu (0.26s), cari klinik dengan layanan lengkap? (1.60s) Mulai dari poli medis (3.70s), lab, sampai fisioterapi (5.48s)?"
+          const pTitle = easeOutBack(prog(lp, 0.02, 0.18));
+          const titleEl = byId('sc1-title');
+          if (titleEl) {
+            titleEl.style.opacity = clamp01(pTitle).toFixed(3);
+            titleEl.style.transform = 'scale(' + (0.76 + 0.24 * pTitle).toFixed(4) + ')';
+          }
+          const orb1 = byId('sc1-orbit-1');
+          const orb2 = byId('sc1-orbit-2');
+          if (orb1) orb1.setAttribute('transform', 'rotate(' + (safeT * 14).toFixed(1) + ' 484 410)');
+          if (orb2) orb2.setAttribute('transform', 'rotate(' + (-safeT * 10).toFixed(1) + ' 484 410)');
+
+          const pillStarts = [0.20, 0.74, 0.50, 0.34]; // p1 BPJS, p2 Lab&Fisio (5.48s), p3 Poli Medis (3.70s), p4 Gratis Mustahik
+          ['sc1-p1', 'sc1-p2', 'sc1-p3', 'sc1-p4'].forEach((pid, k) => {
+            const el = byId(pid);
+            if (!el) return;
+            const pp = easeOutBack(prog(lp, pillStarts[k], 0.16));
+            const bob = Math.sin(safeT * 2.8 + k * 1.5) * 9;
+            el.style.opacity = clamp01(pp).toFixed(3);
+            el.style.transform = 'translateY(' + ((1 - pp) * 32 + bob).toFixed(1) + 'px) scale(' + (0.85 + 0.15 * pp).toFixed(3) + ')';
+          });
+        } else if (idx === 1) {
+          // SC 02: Gedung + 2 Frosted Badges (7.05s - 20.95s, dur=13.90s)
+          // Badge 1 ("gratis bagi masyarakat dhuafa" @ 12.82s -> lp=0.415)
+          // Badge 2 ("menerima pasien BPJS Kesehatan" @ 17.16s -> lp=0.727)
+          const z = byId('zoom-gedung');
+          if (z) z.style.transform = 'scale(' + (1 + lp * 0.08).toFixed(4) + ')';
+          const bStarts = [0.39, 0.74];
+          ['sc2-b1', 'sc2-b2'].forEach((bid, k) => {
+            const el = byId(bid);
+            if (!el) return;
+            const pp = easeOutBack(prog(lp, bStarts[k], 0.14));
+            el.style.opacity = clamp01(pp).toFixed(3);
+            el.style.transform = 'translateY(' + ((1 - pp) * 36).toFixed(1) + 'px)';
+          });
+        } else if (idx === 2) {
+          // SC 03: Tim Medis 3D (20.95s - 23.40s)
+          const z = byId('zoom-char3d');
+          if (z) z.style.transform = 'scale(' + (1 + lp * 0.06).toFixed(4) + ')';
+          ['sc3-t1', 'sc3-t2', 'sc3-t3'].forEach((tid, k) => {
+            const el = byId(tid);
+            if (!el) return;
+            const pp = easeOutBack(prog(lp, 0.10 + k * 0.14, 0.22));
+            const bob = Math.sin(safeT * 2.5 + k * 1.7) * 6;
+            el.style.opacity = clamp01(pp).toFixed(3);
+            el.style.transform = 'translateY(' + ((1 - pp) * 30 + bob).toFixed(1) + 'px)';
+          });
+        } else if (idx === 3) {
+          // SC 04: Ruang Pemeriksaan Perawat (23.40s - 27.90s)
+          const z = byId('zoom-perawat');
+          if (z) z.style.transform = 'scale(' + (1 + lp * 0.09).toFixed(4) + ')';
+          const c = byId('sc4-card');
+          if (c) {
+            const pp = easeOutCubic(prog(lp, 0.16, 0.28));
+            c.style.opacity = pp.toFixed(3);
+            c.style.transform = 'translateY(' + ((1 - pp) * 44).toFixed(1) + 'px)';
+          }
+        } else if (idx === 4) {
+          // SC 05: 3 Poli Cards Staggered Slide-Up (27.90s - 34.00s, dur=6.10s)
+          // "ada Poli Umum" (29.92s -> lp=0.31), "Poli Gigi" (31.16s -> lp=0.52), "Poli KIA" (32.24s -> lp=0.70)
+          const poliStarts = [0.32, 0.51, 0.68];
+          ['frame-umum', 'frame-gigi', 'frame-kia'].forEach((fid, k) => {
+            const el = byId(fid);
+            if (!el) return;
+            const pp = easeOutBack(prog(lp, poliStarts[k], 0.18));
+            el.style.opacity = clamp01(pp).toFixed(3);
+            el.style.transform = 'translateY(' + ((1 - pp) * 48).toFixed(1) + 'px)';
+          });
+          ['zoom-umum', 'zoom-gigi', 'zoom-kia'].forEach((zid) => {
+            const z = byId(zid);
+            if (z) z.style.transform = 'scale(' + (1 + lp * 0.07).toFixed(4) + ')';
+          });
+        } else if (idx === 5) {
+          // SC 06: Lab & Fisioterapi Split (34.00s - 38.60s, dur=4.60s)
+          // "pemeriksaan laboratorium" (34.00s -> lp=0.04), "hingga layanan fisioterapi" (36.04s -> lp=0.42), "dan obat" (37.20s -> lp=0.66)
+          const labFisioStarts = [0.03, 0.48];
+          ['frame-lab', 'frame-fisio'].forEach((fid, k) => {
+            const el = byId(fid);
+            if (!el) return;
+            const pp = easeOutBack(prog(lp, labFisioStarts[k], 0.22));
+            el.style.opacity = clamp01(pp).toFixed(3);
+            el.style.transform = 'translateY(' + ((1 - pp) * 44).toFixed(1) + 'px)';
+          });
+          ['zoom-lab', 'zoom-fisio'].forEach((zid) => {
+            const z = byId(zid);
+            if (z) z.style.transform = 'scale(' + (1 + lp * 0.07).toFixed(4) + ')';
+          });
+          const pill = byId('sc6-pill');
+          if (pill) {
+            const pp = easeOutBack(prog(lp, 0.78, 0.18));
+            pill.style.opacity = clamp01(pp).toFixed(3);
+            pill.style.transform = 'scale(' + (0.82 + 0.18 * pp).toFixed(3) + ')';
+          }
+        } else if (idx === 6) {
+          // SC 07: Jalur BPJS (38.60s - 44.40s, dur=5.80s)
+          // "Untuk peserta BPJS" (40.18s -> lp=0.25), "cukup bawa KTP" (41.84s -> lp=0.53), "dan kartu BPJS Anda" (42.85s -> lp=0.70)
+          const z = byId('zoom-tunggu');
+          if (z) z.style.transform = 'scale(' + (1 + lp * 0.07).toFixed(4) + ')';
+          const bpjsStarts = [0.26, 0.55, 0.74];
+          ['sc7-c1', 'sc7-c2', 'sc7-c3'].forEach((cid, k) => {
+            const el = byId(cid);
+            if (!el) return;
+            const pp = easeOutBack(prog(lp, bpjsStarts[k], 0.18));
+            el.style.opacity = clamp01(pp).toFixed(3);
+            el.style.transform = 'translateX(' + ((1 - pp) * -42).toFixed(1) + 'px)';
+          });
+          const notice = byId('sc7-notice');
+          if (notice) {
+            const np = easeOutBack(prog(lp, 0.78, 0.16));
+            notice.style.opacity = clamp01(np).toFixed(3);
+            notice.style.transform = 'translateY(' + ((1 - np) * 28).toFixed(1) + 'px)';
+          }
+        } else if (idx === 7) {
+          // SC 08: Timeline Sequencer Mustahik (44.40s - 53.00s, dur=8.60s)
+          // "bawa KTP, KK" (46.92s -> lp=0.28), "dan SKTM bila ada" (48.12s -> lp=0.43), "untuk proses verifikasi tim surveyor kami" (50.56s -> lp=0.70)
+          const p1 = easeOutCubic(prog(lp, 0.24, 0.20));
+          const p2 = easeOutCubic(prog(lp, 0.48, 0.22));
+          const p3 = easeOutCubic(prog(lp, 0.74, 0.20));
+          const b1 = byId('sc8-bar1');
+          const b2 = byId('sc8-bar2');
+          const b3 = byId('sc8-bar3');
+          if (b1) b1.style.width = (p1 * 100).toFixed(1) + '%';
+          if (b2) b2.style.width = (p2 * 100).toFixed(1) + '%';
+          if (b3) b3.style.width = (p3 * 100).toFixed(1) + '%';
+          const pct = Math.round(((p1 + p2 + p3) / 3) * 100);
+          const cnt = byId('sc8-counter');
+          if (cnt) cnt.textContent = pct + '%';
+        } else if (idx === 8) {
+          // SC 09: Concentric Radial Pulse + Info Card (53.00s - 59.35s)
+          ['sc9-r1', 'sc9-r2', 'sc9-r3'].forEach((rid, k) => {
+            const el = byId(rid);
+            if (!el) return;
+            const pulse = 0.94 + Math.sin(safeT * 3.4 - k * 0.9) * 0.08;
+            el.style.transform = 'scale(' + pulse.toFixed(3) + ')';
+          });
+          const card = byId('sc9-card');
+          if (card) {
+            const pp = easeOutCubic(prog(lp, 0.12, 0.26));
+            card.style.opacity = pp.toFixed(3);
+            card.style.transform = 'translateY(' + ((1 - pp) * 40).toFixed(1) + 'px)';
+          }
+        } else if (idx === 9) {
+          // SC 10: Checklist Finale + Full Progress Bar + Animated Pointer Click CTA (59.35s - 66.28s, dur=6.93s)
+          // "Simpan dan bagikan video ini" (59.44s..61.50s -> click @ 61.10s -> lp=0.25)
+          ['sc10-c1', 'sc10-c2', 'sc10-c3'].forEach((cid, k) => {
+            const el = byId(cid);
+            if (!el) return;
+            const pp = easeOutBack(prog(lp, 0.03 + k * 0.07, 0.14));
+            el.style.opacity = clamp01(pp).toFixed(3);
+            el.style.transform = 'translateY(' + ((1 - pp) * 28).toFixed(1) + 'px)';
+          });
+
+          const progP = easeOutCubic(prog(lp, 0.08, 0.32));
+          const progFill = byId('sc10-prog-fill');
+          const progPct = byId('sc10-prog-pct');
+          if (progFill) progFill.style.width = (progP * 100).toFixed(1) + '%';
+          if (progPct) progPct.textContent = Math.round(progP * 100) + '%';
+
+          const cursor = byId('sc10-cursor');
+          const ctaBtn = byId('sc10-cta-btn');
+          const ripple = byId('sc10-ripple');
+
+          // Pointer glides in right on "Simpan dan bagikan" (lp 0.06 -> 0.23), clicks at lp=0.25 (t=61.10s)
+          const moveP = easeOutCubic(prog(lp, 0.04, 0.16));
+          const clickP = prog(lp, 0.21, 0.10);
+          const rippleP = easeOutCubic(prog(lp, 0.22, 0.22));
+
+          if (cursor) {
+            const cx = (1 - moveP) * 140 - 120;
+            const cy = (1 - moveP) * 120 - 12;
+            const clickScale = clickP > 0 && clickP < 1 ? 0.86 : 1;
+            cursor.style.opacity = clamp01(moveP * 2).toFixed(3);
+            cursor.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px) scale(' + clickScale + ')';
+          }
+          if (ctaBtn) {
+            const btnScale = clickP > 0 && clickP < 0.7 ? 0.95 : 1;
+            ctaBtn.style.transform = 'scale(' + btnScale + ')';
+          }
+          if (ripple) {
+            ripple.style.opacity = rippleP > 0 ? ((1 - rippleP) * 0.7).toFixed(3) : '0';
+            ripple.style.transform = 'translate(-50%, -50%) scale(' + (rippleP * 18).toFixed(2) + ')';
+          }
+        }
+      }
+
+      /* ===================================================================
+         PLAYBACK LOOP & AUDIO-MASTER SYNCHRONIZATION
+         =================================================================== */
+      function seekTo(sec) {
+        curT = Math.max(0, Math.min(totalDuration, sec));
+        if (hasVoAudio && Number.isFinite(voAudio.duration)) {
+          try { voAudio.currentTime = curT; } catch (e) {}
+        }
+        renderAt(curT);
+      }
+
+      function setPlaying(nextState) {
+        playing = nextState;
+        btnPlay.textContent = playing ? '⏸ Pause' : '▶ Play';
+        lastTs = null;
+        if (hasVoAudio) {
+          if (playing) {
+            voAudio.play().catch(() => {});
+          } else {
+            voAudio.pause();
+          }
+        }
+      }
+
+      btnPlay.addEventListener('click', () => setPlaying(!playing));
+
+      scrubber.addEventListener('input', () => {
+        seekTo(parseFloat(scrubber.value) || 0);
+      });
+
+      function loop(ts) {
+        if (playing) {
+          if (hasVoAudio && !voAudio.paused && Number.isFinite(voAudio.currentTime)) {
+            // Audio-Master Clock: zero drift
+            curT = voAudio.currentTime;
+            if (curT >= totalDuration) {
+              curT = 0;
+              voAudio.currentTime = 0;
+            }
+          } else {
+            if (lastTs !== null) {
+              curT = (curT + (ts - lastTs) / 1000) % totalDuration;
+            }
+            lastTs = ts;
+          }
+          renderAt(curT);
+        } else {
+          lastTs = null;
+        }
+        requestAnimationFrame(loop);
+      }
+
+      voAudio.addEventListener('ended', () => {
+        if (playing) {
+          voAudio.currentTime = 0;
+          voAudio.play().catch(() => {});
+        }
+      });
+
+      /* ===================================================================
+         SAFE ZONE, FULLSCREEN & DRAWER CONTROLS
+         =================================================================== */
+      btnSz.addEventListener('click', () => {
+        const active = safeZoneOverlay.classList.toggle('visible');
+        btnSz.classList.toggle('active-toggle', active);
+      });
+
+      function toggleFullscreen() {
+        const isFs = document.body.classList.toggle('fullscreen-mode');
+        if (isFs && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (!isFs && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        setTimeout(fitStage, 60);
+      }
+
+      btnFs.addEventListener('click', toggleFullscreen);
+      fsHint.addEventListener('click', () => {
+        document.body.classList.remove('fullscreen-mode');
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        setTimeout(fitStage, 60);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('fullscreen-mode')) {
+          document.body.classList.remove('fullscreen-mode');
+          setTimeout(fitStage, 60);
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) {
+          document.body.classList.remove('fullscreen-mode');
+          setTimeout(fitStage, 60);
+        }
+      });
+
+      // Slide-Over Drawer Open / Close & Tab Switching
+      function openDrawer() {
+        assetDrawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+      }
+
+      function closeDrawer() {
+        assetDrawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+      }
+
+      btnDrawer.addEventListener('click', openDrawer);
+      btnCloseDrawer.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      tabAssetsBtn.addEventListener('click', () => {
+        tabAssetsBtn.classList.add('active');
+        tabSyncBtn.classList.remove('active');
+        paneAssets.classList.add('active');
+        paneSync.classList.remove('active');
+      });
+
+      tabSyncBtn.addEventListener('click', () => {
+        tabSyncBtn.classList.add('active');
+        tabAssetsBtn.classList.remove('active');
+        paneSync.classList.add('active');
+        paneAssets.classList.remove('active');
+      });
+
+      // Audio VO Upload -> Master Clock Sync
+      inputVo.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        voAudio.src = url;
+        voAudio.load();
+        voStatus.textContent = 'Memuat audio: ' + file.name + '...';
+
+        voAudio.onloadedmetadata = () => {
+          if (Number.isFinite(voAudio.duration) && voAudio.duration > 1) {
+            totalDuration = Number(voAudio.duration.toFixed(2));
+            scrubber.max = String(totalDuration);
+            scaleDefaultStarts(totalDuration);
+            hasVoAudio = true;
+            voStatus.innerHTML = '✅ <strong>' + file.name + '</strong> (' + totalDuration.toFixed(1) + 's) — Sinkronisasi Audio-Master aktif.';
+            seekTo(0);
+            setPlaying(true);
+          }
+        };
+      });
+
+      // Logo Upload (Explicit Button Trigger) + Remove + Size/Position Sliders + Direct Drag & Drop
+      function applyLogoPosition(xVal, yVal) {
+        logoX = Math.round(Math.max(-350, Math.min(350, Number(xVal) || 0)));
+        logoY = Math.round(Math.max(20, Math.min(600, Number(yVal) || 130)));
+        document.documentElement.style.setProperty('--logo-x', logoX + 'px');
+        document.documentElement.style.setProperty('--logo-y', logoY + 'px');
+        if (inputLogoX) inputLogoX.value = String(logoX);
+        if (inputLogoY) inputLogoY.value = String(logoY);
+        if (logoXLabel) logoXLabel.textContent = logoX + 'px';
+        if (logoYLabel) logoYLabel.textContent = logoY + 'px';
+      }
+
+      if (btnUploadLogo) {
+        btnUploadLogo.addEventListener('click', () => {
+          inputLogo.value = '';
+          inputLogo.click();
+        });
+      }
+
+      if (thumbLogo) {
+        thumbLogo.addEventListener('click', () => {
+          inputLogo.value = '';
+          inputLogo.click();
+        });
+      }
+
+      inputLogo.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        logoCustomImg.src = url;
+        logoCard.classList.add('has-custom');
+        thumbLogo.innerHTML = '<img src="' + url + '" alt="Logo Preview" style="object-fit:contain; background:#0b1120;" />';
+        if (logoUploadStatus) logoUploadStatus.innerHTML = '<span style="color:#34d399; font-weight:700;">✅ Terpasang: ' + file.name + '</span>';
+        if (btnRemoveLogo) btnRemoveLogo.style.display = 'inline-flex';
+      });
+
+      if (btnRemoveLogo) {
+        btnRemoveLogo.addEventListener('click', () => {
+          logoCustomImg.removeAttribute('src');
+          logoCard.classList.remove('has-custom');
+          thumbLogo.textContent = 'Default Emblem BAZNAS (Tengah Atas)';
+          if (logoUploadStatus) logoUploadStatus.textContent = 'Menggunakan emblem bawaan (klik Upload Logo untuk ganti)';
+          btnRemoveLogo.style.display = 'none';
+          inputLogo.value = '';
+        });
+      }
+
+      inputLogoSize.addEventListener('input', () => {
+        const px = Math.max(120, Math.min(320, Number(inputLogoSize.value) || 200));
+        document.documentElement.style.setProperty('--logo-h', px + 'px');
+        logoSizeLabel.textContent = px + 'px';
+        const extraTop = Math.max(0, px - 200);
+        document.documentElement.style.setProperty('--scene-pt', (355 + extraTop) + 'px');
+      });
+
+      inputLogoY.addEventListener('input', () => applyLogoPosition(logoX, inputLogoY.value));
+      inputLogoX.addEventListener('input', () => applyLogoPosition(inputLogoX.value, logoY));
+      btnResetLogoPos.addEventListener('click', () => applyLogoPosition(0, 130));
+
+      // Direct Pointer/Touch Dragging on the 9:16 Stage
+      if (logoDraggable) {
+        let isDraggingLogo = false;
+        let dragStartClientX = 0;
+        let dragStartClientY = 0;
+        let dragOriginX = 0;
+        let dragOriginY = 0;
+
+        logoDraggable.addEventListener('pointerdown', (e) => {
+          if (document.body.classList.contains('fullscreen-mode')) return;
+          isDraggingLogo = true;
+          dragStartClientX = e.clientX;
+          dragStartClientY = e.clientY;
+          dragOriginX = logoX;
+          dragOriginY = logoY;
+          logoDraggable.classList.add('dragging');
+          if (logoDraggable.setPointerCapture) {
+            try { logoDraggable.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          e.preventDefault();
+          e.stopPropagation();
+        });
+
+        logoDraggable.addEventListener('pointermove', (e) => {
+          if (!isDraggingLogo) return;
+          const dx = (e.clientX - dragStartClientX) / Math.max(0.05, stageScale);
+          const dy = (e.clientY - dragStartClientY) / Math.max(0.05, stageScale);
+          applyLogoPosition(dragOriginX + dx, dragOriginY + dy);
+        });
+
+        const endLogoDrag = (e) => {
+          if (!isDraggingLogo) return;
+          isDraggingLogo = false;
+          logoDraggable.classList.remove('dragging');
+          if (e && logoDraggable.releasePointerCapture) {
+            try { logoDraggable.releasePointerCapture(e.pointerId); } catch (err) {}
+          }
+        };
+
+        logoDraggable.addEventListener('pointerup', endLogoDrag);
+        logoDraggable.addEventListener('pointercancel', endLogoDrag);
+      }
+
+      document.querySelectorAll('button[data-logo-style]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const styleMode = btn.getAttribute('data-logo-style') || 'dark';
+          document.querySelectorAll('button[data-logo-style]').forEach((b) => b.classList.toggle('active', b === btn));
+          logoCard.classList.remove('style-dark', 'style-light', 'style-transparent');
+          logoCard.classList.add('style-' + styleMode);
+        });
+      });
+
+      // 9 Photo Slot Uploads
+      document.querySelectorAll('input[data-slot]').forEach((inp) => {
+        inp.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          const slotKey = inp.getAttribute('data-slot');
+          if (!file || !slotKey) return;
+          const url = URL.createObjectURL(file);
+          const imgEl = byId('img-' + slotKey);
+          const frameEl = byId('frame-' + slotKey);
+          const thumbEl = byId('thumb-' + slotKey);
+          if (imgEl && frameEl) {
+            imgEl.src = url;
+            frameEl.classList.add('has-photo');
+          }
+          if (thumbEl) {
+            thumbEl.innerHTML = '<img src="' + url + '" alt="Preview ' + slotKey + '" />';
+          }
+        });
+      });
+
+      /* ===================================================================
+         PRE-EMBEDDED USER ASSETS (10 IMAGES + VOICE OVER AUDIO)
+         =================================================================== */
+      const EMBEDDED_ASSETS = {
+        vo: "",
+        logo: "",
+        gedung: "",
+        char3d: "",
+        perawat: "",
+        umum: "",
+        gigi: "",
+        kia: "",
+        lab: "",
+        fisio: "",
+        tunggu: ""
+      };
+
+      function loadPreEmbeddedAssets() {
+        // 1. Preload Logo RSB Palu
+        if (EMBEDDED_ASSETS.logo) {
+          logoCustomImg.src = EMBEDDED_ASSETS.logo;
+          logoCard.classList.add('has-custom');
+          if (thumbLogo) {
+            thumbLogo.innerHTML = '<img src="' + EMBEDDED_ASSETS.logo + '" alt="Logo Preview" style="object-fit:contain; background:#ffffff;" />';
+          }
+          if (logoUploadStatus) {
+            logoUploadStatus.innerHTML = '<span style="color:#34d399; font-weight:700;">✅ Terpasang: Logo Resmi RSB Palu (Preloaded)</span>';
+          }
+          if (btnRemoveLogo) {
+            btnRemoveLogo.style.display = 'inline-flex';
+          }
+        }
+
+        // 2. Preload all 9 Photo Slots
+        const slotKeys = ['gedung', 'char3d', 'perawat', 'umum', 'gigi', 'kia', 'lab', 'fisio', 'tunggu'];
+        slotKeys.forEach((slotKey) => {
+          const dataUri = EMBEDDED_ASSETS[slotKey];
+          if (!dataUri) return;
+          const imgEl = byId('img-' + slotKey);
+          const frameEl = byId('frame-' + slotKey);
+          const thumbEl = byId('thumb-' + slotKey);
+          if (imgEl && frameEl) {
+            imgEl.src = dataUri;
+            frameEl.classList.add('has-photo');
+          }
+          if (thumbEl) {
+            thumbEl.innerHTML = '<img src="' + dataUri + '" alt="Preview ' + slotKey + '" />';
+          }
+        });
+
+        // 3. Preload Voice Over Audio as Master Clock
+        if (EMBEDDED_ASSETS.vo) {
+          voAudio.src = EMBEDDED_ASSETS.vo;
+          voAudio.load();
+          hasVoAudio = true;
+          if (voStatus) {
+            voStatus.innerHTML = '✅ <strong>Voice Over RSB Palu (66.3s)</strong> — Terpasang &amp; Sinkronisasi Audio-Master aktif.';
+          }
+          voAudio.addEventListener('loadedmetadata', () => {
+            if (Number.isFinite(voAudio.duration) && voAudio.duration > 1) {
+              totalDuration = Number(voAudio.duration.toFixed(2));
+              scrubber.max = String(totalDuration);
+              sanitizeStarts();
+              rebuildSyncUI();
+            }
+          }, { once: true });
+
+          // Attempt autoplay; if browser blocks unmuted autoplay until first click, unlock on first user interaction
+          const tryPlayVo = () => {
+            if (playing && hasVoAudio && voAudio.paused) {
+              voAudio.currentTime = curT;
+              voAudio.play().then(() => {
+                if (voStatus) {
+                  voStatus.innerHTML = '🔊 <strong>Voice Over RSB Palu (' + totalDuration.toFixed(1) + 's)</strong> — Sedang diputar (Audio-Master Sync).';
+                }
+              }).catch(() => {
+                if (voStatus) {
+                  voStatus.innerHTML = '🔈 <strong>VO Siap (' + totalDuration.toFixed(1) + 's)</strong> — Klik di mana saja pada layar atau tombol Play untuk menyalakan suara.';
+                }
+              });
+            }
+          };
+          tryPlayVo();
+          const unlockAudio = () => {
+            tryPlayVo();
+            window.removeEventListener('pointerdown', unlockAudio);
+            window.removeEventListener('keydown', unlockAudio);
+          };
+          window.addEventListener('pointerdown', unlockAudio);
+          window.addEventListener('keydown', unlockAudio);
+        }
+      }
+
+      loadPreEmbeddedAssets();
+
+      /* ===================================================================
+         IMMEDIATE FIRST-FRAME BOOT (ZERO BLANK WHITE CANVAS)
+         =================================================================== */
+      // Expose deterministic frame stepper for 1080x1920 MP4 video rendering
+      window.stepAndExport = function (sec) {
+        playing = false;
+        if (hasVoAudio) {
+          try { voAudio.pause(); } catch (e) {}
+        }
+        curT = Math.max(0, Math.min(totalDuration, Number(sec) || 0));
+        renderAt(curT);
+      };
+      window.assetsReady = true;
+
+      fitStage();
+      rebuildSyncUI();
+      renderAt(0);
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

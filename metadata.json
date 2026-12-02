@@ -1,0 +1,8 @@
+{
+  "name": "Remix RSB Sitti Masyithah Palu — Motion Graphic Studio",
+  "description": "Studio pemutar \u0026 editor motion graphic 9:16 Clean Daylight untuk Rumah Sehat BAZNAS Sitti Masyithah Palu dengan sinkronisasi audio Voice Over, logo draggable, dan 9 slot foto layanan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
